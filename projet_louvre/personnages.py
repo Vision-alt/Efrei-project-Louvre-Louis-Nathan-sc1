@@ -2,20 +2,16 @@ import json
 from utils import *
 
 def _lire_personnages(nom_fichier):
-    path= chemin(nom_fichier)
     liste=[]
-    with open(path, 'r', encoding='utf-8') as f:
-        d=json.load(f)
+    d=chercher_fichier(nom_fichier)
     for personne in d:
         liste.append((personne['code'], personne['nom'], personne['role']))
     tuplelist=tuple(liste)
     return tuplelist
 
 def link_name_with_code():
-    path=chemin("employes.json")
     dico={}
-    with open(path,'r', encoding='utf-8') as f:
-        d=json.load(f)
+    d=chercher_fichier("employes.json")
     for clee in d:
         dico[clee['code']]= clee['nom']
     return dico
