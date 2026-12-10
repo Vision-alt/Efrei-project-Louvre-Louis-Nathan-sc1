@@ -24,18 +24,16 @@ def remplacer_rapport(contenu):#remplace le fichier raport final par contenu
         f.write(contenu)
 
 
-# def trier(scores):#trie les codes en fonction du score et renvoi un tuple code score
-#     tuples= list(scores.items())#tout mettre dans une liste en forme de tuple
-#     tuplestrie=[tuples[0]]
-#     for i in range(1,len(tuples)):
-#         if tuples[i][1]<tuplestrie[0][1]:#test si le score du tuple i est 
-#             tuplestrie.insert(0,tuples[i])
-#         else:
-#             for j in range (1,len(tuplestrie)):
-#                 if tuples[i]>
-#                 tuplestrie.append(tuples[i])
-
-#     print(tuplestrie)
-
-# scores = {"A01": 15, "A02": 19, "A03": 18, "A04": 12}
-# trier(scores)
+def trier(scores):#trie les codes en fonction du score et renvoi un tuple code score
+    tuples = []
+    tuples = list(scores.items())#tout mettre dans une liste en forme de tuple
+    tuplestrie=[tuples[0]]
+    for i in range(1,len(tuples)):
+        for j in range(len(tuplestrie)):
+            if tuples[i][1]>tuplestrie[j][1]:
+                tuplestrie.insert(j,tuples[i])
+                break
+            elif j==len(tuplestrie)-1:
+                tuplestrie.append(tuples[i])
+                break
+    return tuplestrie
