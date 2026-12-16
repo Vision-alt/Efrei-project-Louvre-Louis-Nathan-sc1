@@ -6,7 +6,7 @@ def _charger_enigme(identifiant):
     donne=chercher_fichier('enigmes.json')
     for obj in donne:
         if obj["id"]==identifiant:
-            enigme[0]=obj
+            enigme=obj
             break
     return(enigme)
 
@@ -53,5 +53,24 @@ def _normaliser(texte):
 
     return texte
 
-print(_normaliser("j'aime mangèr Deês Pçieds"))
-    
+def enigme_logique(detective):
+    enigme=_charger_enigme("E01")
+    print(enigme["question"])
+    essai=3
+    reussite=False
+    while essai>0 and reussite==False:
+        if input("entrez réponse") ==enigme["reponse"]:
+            print("la porte s'ouvre")
+            reussite=True
+            detective["score"]+=10
+            print(detective["score"])
+        elif essai>1:
+            print("mauvais code")
+            essai-=1
+        else:
+            print("tanpis pour le code je force la porte au pied de biche")
+            essai-=1
+            detective["score"]-=10
+            print(detective["score"])
+    return reussite
+
