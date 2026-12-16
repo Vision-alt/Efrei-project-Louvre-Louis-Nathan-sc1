@@ -59,7 +59,7 @@ def enigme_logique(detective):
     essai=3
     reussite=False
     while essai>0 and reussite==False:
-        if input("entrez réponse") ==enigme["reponse"]:
+        if input("entrez le code ") ==enigme["reponse"]:
             print("la porte s'ouvre")
             reussite=True
             detective["score"]+=10
@@ -74,3 +74,24 @@ def enigme_logique(detective):
             print(detective["score"])
     return reussite
 
+
+def mots_cles(detective): 
+    enigme=_charger_enigme("E02")
+    print(enigme["texte"])
+    essai=3
+    reussite=False
+    while essai>0 and reussite==False:
+        if _normaliser(input("entrez mot qui se repete ")) ==_normaliser(enigme["reponse"]):
+            print("bon mot")
+            reussite=True
+            detective["score"]+=10
+            print(detective["score"])
+        elif essai>1:
+            print("mauvais mot")
+            essai-=1
+        else:
+            print("le bon mot etait",enigme["reponse"])
+            essai-=1
+            detective["score"]-=10
+            print(detective["score"])
+    return reussite
