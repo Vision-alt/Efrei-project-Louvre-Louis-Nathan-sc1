@@ -3,7 +3,7 @@ from utils import *
 
 def _lire_personnages(nom_fichier):
     liste=[]
-    d=chercher_fichier(nom_fichier)
+    d=charger_fichier(nom_fichier)
     for personne in d:
         liste.append((personne['code'], personne['nom'], personne['role']))
     tuplelist=tuple(liste)
@@ -11,7 +11,7 @@ def _lire_personnages(nom_fichier):
 
 def link_name_with_code():
     dico={}
-    d=chercher_fichier("employes.json")
+    d=charger_fichier("employes.json")
     for clee in d:
         dico[clee['code']]= clee['nom']
     return dico
