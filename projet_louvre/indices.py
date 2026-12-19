@@ -81,13 +81,20 @@ def analyser(detective, verite):
         if scores[code] < 0:
                     scores[code] = 0
         if scores[code] >= 70:
-                    hypotheses.append(CODES[code] + " : très suspect — concentrez vos recherches.")
+                    hypotheses.append(CODES[code] + " : très suspect.")
         elif scores[code] >= 45:
-                    hypotheses.append(CODES[code] + " : suspect — à interroger en priorité.")
+                    hypotheses.append(CODES[code] + " : suspect.")
         elif scores[code] <= 10:
               hypotheses.append(CODES[code] + " : quasiment innocenté.")
     detective["hypotheses"] = hypotheses
     return scores
 
+def afficher_cartes(detective, verite):
+    for carte in cartes_trouvees(detective, verite):
+        print("Carte découverte :", carte["titre"], carte["texte"])
 
-  
+
+def afficher_scores(scores):
+    print("Scores de suspicion :")
+    for code, score in trier(scores):
+        print(CODES[code], ":", score, "/ 100")
