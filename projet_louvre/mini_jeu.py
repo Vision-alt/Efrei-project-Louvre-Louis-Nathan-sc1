@@ -95,3 +95,36 @@ def mots_cles(detective):
             detective["score"]-=10
             print(detective["score"])
     return reussite
+
+def incoherence(detective, verite):
+    enigme = _charger_enigme("E03")
+    affairechoisis=[]
+    for i in enigme["versions"]:
+        if i["type"]==verite["type_affaire"]:
+            affairechoisis=i
+            break
+
+    if affairechoisis!=[]:
+        essai=3
+        while essai >0:
+            print(affairechoisis["question"])
+            for lettres in affairechoisis["choix"]:
+                print(lettres,i["choix"][lettres])
+            reponse=input("réponse:")
+            reponse=_normaliser(reponse)
+            reponse=reponse.upper()
+            if reponse in affairechoisis["choix"]:
+                essai-=1
+                if reponse==affairechoisis["bonne_reponse"]:
+                    print("bonne réponse")
+                    modifier_score(detective,10)
+                    return True
+
+                else:
+                    print("mauvaise réponse")                    
+                    modifier_score(detective,-3)
+    print("La bonne réponse était :", affairechoisis["bonne_reponse"])
+    return False
+    
+
+

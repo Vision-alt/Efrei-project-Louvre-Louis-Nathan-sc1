@@ -39,3 +39,6 @@ def trier(scores):#trie les codes en fonction du score et renvoi un tuple code s
                 tuplestrie.append(tuples[i])
                 break
     return tuplestrie
+
+def modifier_score(detective, points):
+    detective["score"] += points
