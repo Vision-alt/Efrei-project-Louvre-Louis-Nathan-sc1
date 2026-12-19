@@ -1,5 +1,5 @@
-from utils import charger_fichier, trier
-from personnages import VISITEURS, CODES
+from utils import *
+from personnages import *
 
 def choisir_indices(type_affaire):
     L=[]
@@ -36,7 +36,31 @@ def _cibles(role, verite):
             cible = piege
         else:
             cible = coupable
+    elif role == "mise_en_scene":
+        cible = piege
+    elif role == "alibi_solide":
+        for code, nom, fonction in VISITEURS:
+            if code != coupable and code != piege:
+                innocente.append(code)
+    elif role == "faux_vol":
+        for code, nom, fonction in VISITEURS:
+            innocente.append(code)
+    if cible is not None:
+        implique.append(cible)
+    return implique, innocente
 
 
 def cartes_trouvees(detective, verite):
     indices = charger_fichier("indices.json")
+
+
+verite = {
+    "coupable_principal": "V04",
+    "complice": "E02",
+    "type_affaire": "voleur_complice",
+    "innocente": None
+}
+
+print(_cibles("contournement_alarme", verite))
+print(_cibles("empreinte_gants", verite))
+print(_cibles("alibi_solide", verite))

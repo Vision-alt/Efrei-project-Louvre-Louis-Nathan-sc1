@@ -6,7 +6,7 @@ def chemin(nom): #fonction qui ajoute data/ a un mot
     nom="projet_louvre/data/"+nom
     return nom
 
-def chercher_fichier(nom): # juste lis un fichier
+def charger_fichier(nom): # juste lis un fichier
     with open(chemin(nom),"r",encoding="utf-8") as file:
         content= json.load(file)
     return content

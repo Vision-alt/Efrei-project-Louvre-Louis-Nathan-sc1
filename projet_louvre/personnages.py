@@ -17,6 +17,6 @@ def link_name_with_code():
     return dico
 
 
-visiteurs=_lire_personnages("visiteurs.json")
-employes=_lire_personnages("employes.json")
+VISITEURS = _lire_personnages("visiteurs.json")
+EMPLOYES = _lire_personnages("employes.json")
 print (link_name_with_code())
