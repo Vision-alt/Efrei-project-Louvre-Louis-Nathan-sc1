@@ -77,16 +77,15 @@ def analyser(detective, verite):
     hypotheses = []
     for code in scores:
         if scores[code] > 100:
-            scores[code] = 100
+                    scores[code] = 100
         if scores[code] < 0:
-            scores[code] = 0
+                    scores[code] = 0
         if scores[code] >= 70:
-            #score >= 70
+                    hypotheses.append(CODES[code] + " : très suspect — concentrez vos recherches.")
         elif scores[code] >= 45:
-           # >=score >= 45
+                    hypotheses.append(CODES[code] + " : suspect — à interroger en priorité.")
         elif scores[code] <= 10:
-           #score <= 10
-
+              hypotheses.append(CODES[code] + " : quasiment innocenté.")
     detective["hypotheses"] = hypotheses
     return scores
 
