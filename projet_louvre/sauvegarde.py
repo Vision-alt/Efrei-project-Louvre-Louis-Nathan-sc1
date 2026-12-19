@@ -20,4 +20,12 @@ def verifier():
                 
     return True
 
-print(verifier())
+def charger():
+    if verifier():
+        contenu = charger_fichier("sauvegarde.json")
+        detective = contenu["detective"]
+        contexte = contenu["contexte"]
+        verite = contenu["verite"]
+        return detective, contexte, verite
+    else:
+        return None, None, None
