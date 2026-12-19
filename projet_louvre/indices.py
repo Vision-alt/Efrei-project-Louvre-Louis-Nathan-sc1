@@ -64,3 +64,31 @@ def cartes_trouvees(detective, verite):
                 }
                 cartes_enrichies.append(carte)
     return cartes_enrichies
+
+def analyser(detective, verite):
+    scores = {}
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+    for carte in cartes_trouvees(detective, verite):
+        for code in carte["implique"]:
+            scores[code] += 15
+        for code in carte["innocente"]:
+            scores[code] -= 20
+    hypotheses = []
+    for code in scores:
+        if scores[code] > 100:
+            scores[code] = 100
+        if scores[code] < 0:
+            scores[code] = 0
+        if scores[code] >= 70:
+            #score >= 70
+        elif scores[code] >= 45:
+           # >=score >= 45
+        elif scores[code] <= 10:
+           #score <= 10
+
+    detective["hypotheses"] = hypotheses
+    return scores
+
+
+  
