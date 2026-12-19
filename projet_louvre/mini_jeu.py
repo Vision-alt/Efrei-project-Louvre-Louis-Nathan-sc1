@@ -1,6 +1,7 @@
 
 from utils import *
 import os
+import random
 def _charger_enigme(identifiant):
     enigme={}
     donne=charger_fichier('enigmes.json')
@@ -9,8 +10,6 @@ def _charger_enigme(identifiant):
             enigme=obj
             break
     return(enigme)
-
-
 
 def _normaliser(texte):
     texte= texte.lower()
@@ -74,7 +73,6 @@ def enigme_logique(detective):
             print(detective["score"])
     return reussite
 
-
 def mots_cles(detective): 
     enigme=_charger_enigme("E02")
     print(enigme["texte"])
@@ -126,5 +124,56 @@ def incoherence(detective, verite):
     print("La bonne réponse était :", affairechoisis["bonne_reponse"])
     return False
     
+def horaires(detective):
+    enigme = _charger_enigme("E04")
+    evenements = enigme["evenements"]
+    correspondance = []
+    bonne_reponse=""
+    lettreliste=[]
+    
+    
+    random.shuffle(evenements)
+    for letter in evenements:
+
+        if lettreliste==[]:
+            lettreliste.append("a")
+        else:
+            lettreliste.append(chr(ord(lettreliste[-1])+1))
+
+        correspondance.append((letter["lettre"],lettreliste[-1]))
 
 
+    for lettre in lettreliste:
+        for couple in correspondance:
+            if couple[0] == lettre:
+                bonne_reponse += couple[1]
+
+    essai=3
+    while essai>0:
+        questionlettre=0       
+        for event in evenements:
+            print(lettreliste[questionlettre],event["heure"],event["evenement"])
+            questionlettre+=1
+        reponse=input("réponse:")
+        reponse=_normaliser(reponse)
+        if reponse==bonne_reponse:
+            print("gg")
+            modifier_score(detective,10)
+            return True
+        else:
+            print("mauvaise reponse")
+            essai-=1
+            modifier_score(detective,-3)
+
+    
+    print("raté")
+    for event in evenements:
+        print(event["lettre"], event["heure"], event["evenement"])
+    return False
+
+detective = {
+    "score": 100
+}
+
+print(horaires(detective))
+print("Score final :", detective["score"])
