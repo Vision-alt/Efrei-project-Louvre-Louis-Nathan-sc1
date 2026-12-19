@@ -5,15 +5,12 @@ def choisir_indices(type_affaire):
     L=[]
     if type_affaire == "faux_vol":
         L = ["I01", "I07", "I09", "I10"]
-        return L
-        
-    if type_affaire != "faux_vol":
+    else:
         L = ["I01", "I02", "I03", "I04", "I05", "I06", "I07"]
-        return L
-        
+
     if type_affaire == "mise_en_scene":
         L.append("I08")
-        return L
+    return L
     
 
 def _cibles(role, verite):
@@ -51,16 +48,19 @@ def _cibles(role, verite):
 
 
 def cartes_trouvees(detective, verite):
+    cartes_enrichies = []
     indices = charger_fichier("indices.json")
-
-
-verite = {
-    "coupable_principal": "V04",
-    "complice": "E02",
-    "type_affaire": "voleur_complice",
-    "innocente": None
-}
-
-print(_cibles("contournement_alarme", verite))
-print(_cibles("empreinte_gants", verite))
-print(_cibles("alibi_solide", verite))
+    for code in detective["indices_trouves"]:
+        for indice in indices:
+            if indice["id"] == code:
+                implique, innocente = _cibles(indice["role"], verite)
+                carte = {
+                    "id": indice["id"],
+                    "titre": indice["titre"],
+                    "texte": indice["texte"],
+                    "role": indice["role"],
+                    "implique": implique,
+                    "innocente": innocente
+                }
+                cartes_enrichies.append(carte)
+    return cartes_enrichies
