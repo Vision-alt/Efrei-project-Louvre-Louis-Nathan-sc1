@@ -171,9 +171,3 @@ def horaires(detective):
         print(event["lettre"], event["heure"], event["evenement"])
     return False
 
-detective = {
-    "score": 100
-}
-
-print(horaires(detective))
-print("Score final :", detective["score"])

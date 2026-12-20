@@ -8,7 +8,7 @@ from sauvegarde import *
 
 def entrer():
     print("Bonjour chère enquêtrice et cher enquêteur !")
-    input("Appuyez sur Entrée pour commencer l'enquête...")
+    input("Appuyez sur Entrée pour continuer l'enquête...")
 
 
 def _generer_partie():
@@ -59,3 +59,31 @@ def _relever_indice(detective, code, verite):
         detective["indices_trouves"].append(code)
         print("[+ Indice", code, "ajouté à votre dossier]")
         noter_au_journal("Indice découvert : " + code)
+
+def _chapitre1(detective, contexte, verite):
+    print("=" * 60)
+    print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
+    print("=" * 60)
+    objets = charger_fichier("objets_voles.json")
+    time.sleep(1.5)
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.\n")
+    time.sleep(1.5)
+    print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.\n"\
+    "« Détective Warne, il faut venir immédiatement !\n" \
+    " Cette nuit, la Galeried'Apollon a été dérobée.\n" \
+    " Quatre pièces majeures ont disparu ")
+    print("Liste des pièces disparues :")
+    time.sleep(3)
+    total=0
+    for i in objets:
+        print(i["id"], "—", i["nom"], "—", i["vitrine"],
+          i["emplacement"], "—", i["valeur_estimee"], "€")
+
+        total += i["valeur_estimee"]
+    time.sleep(3)
+    print("Valeur totale estimée :", total, "€")
+    time.sleep(1.5)
+    noter_au_journal("Découverte du vol des quatre bijoux de la Galerie d'Apollon.")
+    entrer()
+    detective["chapitre"] = 2
+
