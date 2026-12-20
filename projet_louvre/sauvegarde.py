@@ -33,9 +33,19 @@ def charger():
 def sauvegarder(detective, contexte, verite):
 
     sauvegarde = {
-    "detective": detective,
-    "contexte": contexte,
-    "verite": verite,
-    "sauvegarde_le": time.strftime("%d/%m/%Y %H:%M:%S")
-}
-    ecrire_json(sauvegarde,"sauvegarde.json")
+        "detective": detective,
+        "contexte": contexte,
+        "verite": verite,
+        "sauvegarde_le": None
+    }
+
+    if detective != None or contexte != None or verite != None:
+        sauvegarde["sauvegarde_le"] = time.strftime("%d/%m/%Y %H:%M:%S")
+        print("Sauvegardé à", sauvegarde["sauvegarde_le"])
+
+    ecrire_json(sauvegarde, "sauvegarde.json")
+
+def effacer():
+    sauvegarder(None,None,None)
+    print("sauvegarde réinitialisée")
+
