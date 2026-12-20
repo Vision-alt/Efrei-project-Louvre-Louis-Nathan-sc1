@@ -7,7 +7,7 @@ from enquete import *
 from sauvegarde import *
 
 def entrer():
-    print("Bonjour cher enquetrice et enqueteur !")
+    print("Bonjour chère enquêtrice et cher enquêteur !")
     input("Appuyez sur Entrée pour commencer l'enquête...")
 
 
@@ -17,11 +17,28 @@ def _generer_partie():
     complice = None
     innocente = None
     if type_affaire != "faux_vol":
-        coupable = random.choice(VISITEURS)
-        if type_affaire == "voleur_complice":
-            L = []
-            for i in VISITEURS:
-                L.append(i)
-            complice = random.choice(L)
-    else:
-        coupable_principale = None
+        coupable = random.choice(VISITEURS)[0]
+    if type_affaire == "voleur_complice":
+        complice = random.choice(EMPLOYES)[0]
+    if type_affaire == "mise_en_scene":
+        possibilites = []
+        for code, nom, role in VISITEURS:
+            if code != coupable:
+                possibilites.append(code)
+        innocente = random.choice(possibilites)
+    valeur = 0
+    for objet in charger_fichier("objets_voles.json"):
+        valeur += objet["valeur_estimee"]
+    scores = {}
+    for code in CODES:
+        scores[code] = random.randint(5, 30)
+    verite = {
+        "coupable_principal": coupable,
+        "complice": complice,
+        "type_affaire": type_affaire,
+        "innocente": innocente,
+        "vol_au_depart": valeur,
+        "scores_de_base": scores
+    }
+    ecrire_json("verite_partie.json", verite)
+    return verite
