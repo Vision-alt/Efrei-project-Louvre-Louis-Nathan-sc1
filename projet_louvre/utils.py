@@ -5,6 +5,17 @@ def chemin(nom): #fonction qui ajoute data/ a un mot
     nom="projet_louvre/data/"+nom
     return nom
 
+def existefichier(nomfichier):
+    return os.path.exists(chemin(nomfichier))
+
+def estvide(nomfichier):
+    with open(chemin(nomfichier), "r") as fichier:
+        texte = fichier.read()
+
+    if texte.strip() == "":
+        return True
+
+
 def charger_fichier(nom): # juste lis un fichier
     with open(chemin(nom),"r",encoding="utf-8") as file:
         content= json.load(file)
