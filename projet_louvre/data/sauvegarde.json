@@ -1,6 +1,39 @@
 {
-    "detective": null,
-    "contexte": null,
-    "verite": null,
-    "sauvegarde_le": null
+    "detective": {
+        "nom": "Nathan",
+        "chapitre": 4,
+        "score": 20,
+        "suspects_identifies": [],
+        "indices_trouves": [
+            "I01",
+            "I03",
+            "I04",
+            "I05"
+        ]
+    },
+    "contexte": {
+        "interroges": []
+    },
+    "verite": {
+        "coupable_principal": "V04",
+        "complice": null,
+        "type_affaire": "voleur_unique",
+        "innocente": null,
+        "vol_au_depart": 20600000,
+        "scores_de_base": {
+            "V01": 21,
+            "V02": 30,
+            "V03": 8,
+            "V04": 23,
+            "V05": 5,
+            "V06": 8,
+            "V07": 26,
+            "E01": 26,
+            "E02": 25,
+            "E03": 12,
+            "E04": 23,
+            "E05": 23
+        }
+    },
+    "sauvegarde_le": "20/12/2026 11:54:03"
 }

@@ -83,7 +83,7 @@ def mots_cles(detective):
             print("bon mot")
             reussite=True
             detective["score"]+=10
-            print(detective["score"])
+            #print(detective["score"])
         elif essai>1:
             print("mauvais mot")
             essai-=1
@@ -91,7 +91,7 @@ def mots_cles(detective):
             print("le bon mot etait",enigme["reponse"])
             essai-=1
             detective["score"]-=10
-            print(detective["score"])
+            #print(detective["score"])
     return reussite
 
 def incoherence(detective, verite):

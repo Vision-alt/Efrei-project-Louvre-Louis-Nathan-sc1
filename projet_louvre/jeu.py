@@ -40,7 +40,7 @@ def _generer_partie():
         "vol_au_depart": valeur,
         "scores_de_base": scores
     }
-    ecrire_json("verite_partie.json", verite)
+    ecrire_json(verite, "verite_partie.json")
     return verite
 
 
@@ -167,3 +167,45 @@ def _chapitre3(detective, contexte, verite):
     entrer()
     detective["chapitre"] = 4
 
+def debuter_enquete(detective):
+    reprise = False
+
+    if verifier():
+        choix = input("Voulez-vous reprendre votre sauvegarde ? (o/n) : ").strip().lower()
+
+        while choix != "o" and choix != "n":
+            choix = input("Veuillez saisir o ou n : ").strip().lower()
+
+        if choix == "o":
+            detective, contexte, verite = charger()
+            reprise = True
+            _afficher_etat(detective, verite)
+
+    if not reprise :
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+        detective["chapitre"] = 1
+
+    if detective["chapitre"] == 1:
+        _chapitre1(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+    if detective["chapitre"] == 2:
+        _chapitre2(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+    if detective["chapitre"] == 3:
+        _chapitre3(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+    # if detective["chapitre"] == 4:
+    #     _chapitre4(detective, contexte, verite)
+    #     sauvegarder(detective, contexte, verite)
+
+    # if detective["chapitre"] == 5:
+    #     _chapitre5(detective, contexte, verite)
+    #     sauvegarder(detective, contexte, verite)
+
+    # if detective["chapitre"] == 6:
+    #     _chapitre6(detective, contexte, verite)
+    #     effacer()
