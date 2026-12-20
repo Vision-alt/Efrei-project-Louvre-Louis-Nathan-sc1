@@ -53,3 +53,9 @@ def _afficher_etat(detective, verite):
     print("Suspects identifiés (" + str(len(noms)) + "/" + str(len(VISITEURS)) + ") :", ", ".join(noms))
     codes = detective["indices_trouves"]
     print("Indices trouvés (" + str(len(codes)) + ") :", ", ".join(codes))
+
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]) and code not in detective["indices_trouves"]:
+        detective["indices_trouves"].append(code)
+        print("[+ Indice", code, "ajouté à votre dossier]")
+        noter_au_journal("Indice découvert : " + code)
