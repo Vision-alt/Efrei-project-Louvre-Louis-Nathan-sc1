@@ -1,4 +1,3 @@
-import json
 from utils import *
 
 def _lire_personnages(nom_fichier):
