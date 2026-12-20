@@ -109,3 +109,61 @@ def _chapitre2(detective, contexte, verite):
     entrer()
     detective["chapitre"] = 3
 
+def _chapitre3(detective, contexte, verite):
+    print("=" * 60)
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("=" * 60)
+    time.sleep(1.5)
+    print("7 visiteurs étaient au musée pendant la nuit :")
+    time.sleep(1.5)
+    for i in VISITEURS:
+        print(i[0]," - ",i[1],"(",i[2],")")
+
+    print("")
+    time.sleep(3)
+
+    print("Cinq employés étaient de service :")
+    time.sleep(1.5)
+    for i in EMPLOYES:
+        print(i[0]," - ",i[1],"(",i[2],")")
+    print("")
+
+    time.sleep(1.5)
+    print("Interrogez les personnes une à une.")
+    print("Tapez un code, 'aide' pour rappeler la liste ou 'suite' pour continuer.")
+
+    continuer = True
+    while continuer:
+        code = input("Code : ").strip().upper()
+
+        if code == "SUITE":
+            continuer = False
+
+        elif code == "AIDE":
+            for i in CODES:
+                print(i, "—", CODES[i])
+
+        elif code in CODES:
+            interroger(detective, code, verite, contexte)
+
+        else:
+            print("Code invalide.")
+
+    print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
+    time.sleep(1.5)
+    _relever_indice(detective, "I03", verite)
+
+    if mots_cles(detective):
+        print("Exact. Ce détail confirme plusieurs présences")
+        _relever_indice(detective, "I04", verite)
+    else:
+        print("Le registre reste inexploitable.")
+
+    print("En recoupant les déclarations, vous repérez une contradiction nette.")
+    _relever_indice(detective, "I05", verite)
+
+    noter_au_journal("Interrogatoires terminés et registre de présence examiné.")
+
+    entrer()
+    detective["chapitre"] = 4
+
