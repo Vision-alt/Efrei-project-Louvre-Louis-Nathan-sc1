@@ -23,6 +23,3 @@ def main():
     print(f"bonjour detective {nom}")
     return detective
 
-
-titre()
-main()

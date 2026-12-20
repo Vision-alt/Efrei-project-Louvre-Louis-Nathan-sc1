@@ -1,5 +1,5 @@
 from utils import *
-
+import time
 def verifier():
     save="sauvegarde.json"
     cles = ["detective", "contexte", "verite"]
@@ -29,3 +29,13 @@ def charger():
         return detective, contexte, verite
     else:
         return None, None, None
+
+def sauvegarder(detective, contexte, verite):
+
+    sauvegarde = {
+    "detective": detective,
+    "contexte": contexte,
+    "verite": verite,
+    "sauvegarde_le": time.strftime("%d/%m/%Y %H:%M:%S")
+}
+    ecrire_json(sauvegarde,"sauvegarde.json")
