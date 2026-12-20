@@ -1,5 +1,5 @@
 import json
-
+import os
 
 def chemin(nom): #fonction qui ajoute data/ a un mot
     nom="projet_louvre/data/"+nom
