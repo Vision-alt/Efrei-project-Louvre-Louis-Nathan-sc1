@@ -62,7 +62,7 @@ def enigme_logique(detective):
             print("la porte s'ouvre")
             reussite=True
             detective["score"]+=10
-            print(detective["score"])
+            #print(detective["score"])
         elif essai>1:
             print("mauvais code")
             essai-=1
@@ -70,7 +70,7 @@ def enigme_logique(detective):
             print("tanpis pour le code je force la porte au pied de biche")
             essai-=1
             detective["score"]-=10
-            print(detective["score"])
+            #print(detective["score"])
     return reussite
 
 def mots_cles(detective): 

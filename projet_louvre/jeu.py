@@ -7,7 +7,7 @@ from enquete import *
 from sauvegarde import *
 
 def entrer():
-    print("Bonjour chère enquêtrice et cher enquêteur !")
+    print("chapitre terminé")
     input("Appuyez sur Entrée pour continuer l'enquête...")
 
 
@@ -86,4 +86,26 @@ def _chapitre1(detective, contexte, verite):
     noter_au_journal("Découverte du vol des quatre bijoux de la Galerie d'Apollon.")
     entrer()
     detective["chapitre"] = 2
+
+def _chapitre2(detective, contexte, verite):
+    print("=" * 60)
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("=" * 60)
+    time.sleep(1.5)
+
+    print("La scène est bouclée, rubalises déployées.")
+    time.sleep(1.5)
+    print("Les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes.")
+    time.sleep(1.5)
+    print("Le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
+    time.sleep(1.5)
+    _relever_indice(detective, "I01", verite)
+    time.sleep(1.5)
+    enigme_logique(detective)
+    time.sleep(1.5)
+    print("Vous accédez aux enregistrements des caméras de surveillance.")
+    noter_au_journal("Inspection de la scène du crime et accès aux caméras.")
+    time.sleep(1.5)
+    entrer()
+    detective["chapitre"] = 3
 
